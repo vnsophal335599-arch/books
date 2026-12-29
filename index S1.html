@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="សៀវភៅ">
+<title>សៀវភៅបង្កើនប្រាជ្ញា</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:'Khmer Sangam MN','Noto Sans Khmer',sans-serif;margin:0;padding:20px;line-height:1.9;font-size:19px}
+h1{font-size:24px}
+button{font:inherit;display:block;width:100%;text-align:left;padding:14px;margin:10px 0;border:2px solid #2f6b4f;border-radius:10px;background:none;color:inherit}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const books=[
+["ក្អែក និងក្អមទឹក","ក្អែកមួយស្រេកទឹកខ្លាំង។ វាឃើញក្អមមួយមានទឹកតិចនៅបាតក្អម តែវាផឹកមិនដល់។ វាពាំគ្រួសទម្លាក់ចូលក្អមម្ដងមួយៗ រហូតទឹកឡើងដល់មាត់ក្អម ហើយវាបានផឹក។\n\nមេរៀន៖ ពេលជួបបញ្ហា ចូរប្រើប្រាជ្ញា និងអត់ធ្មត់។"],
+["ចង្កឹះមួយបាច់","ឪពុកម្នាក់ឲ្យកូនៗកាច់ចង្កឹះមួយ ពួកគេកាច់បាក់យ៉ាងងាយ។ បន្ទាប់មក គាត់ឲ្យកាច់ចង្កឹះមួយបាច់ គ្មាននរណាកាច់បាក់ឡើយ។\n\nមេរៀន៖ សាមគ្គីគ្នា ធ្វើឲ្យយើងរឹងមាំ។"],
+["អ្នកដាំដើមឈើ","តាម្នាក់ដាំដើមស្វាយ។ ក្មេងមួយសួរថា តាចាស់ហើយ ដាំធ្វើអី? តាឆ្លើយថា តាធ្លាប់ហូបផ្លែឈើដែលគេដាំទុក ឥឡូវតាដាំទុកឲ្យអ្នកក្រោយ។\n\nមេរៀន៖ ចូរធ្វើអំពើល្អ ទោះផលមិនបានដល់ខ្លួនក៏ដោយ។"]
+];
+const app=document.getElementById('app');
+function el(tag,text,fn){const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;app.appendChild(e);return e}
+function home(){app.textContent='';el('h1','សៀវភៅបង្កើនប្រាជ្ញា');books.forEach((b,i)=>el('button',b[0],()=>read(i)))}
+function read(i){app.textContent='';el('button','ត្រឡប់ក្រោយ',home);el('h1',books[i][0]);el('p',books[i][1]).style.whiteSpace='pre-line';scrollTo(0,0)}
+home();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
